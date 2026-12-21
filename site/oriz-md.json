@@ -1,0 +1,14 @@
+{
+  "topic": "banking",
+  "name": "Banking",
+  "summary": "Accounts, deposits, credit cards, credit scores, UPI and insurance.",
+  "linkForm": "/blog/{slug}/",
+  "alerts": {
+    "NOTE": "info",
+    "TIP": "tip",
+    "WARNING": "warning"
+  },
+  "notAdvice": {
+    "true": "<NotAdvice />"
+  }
+}
