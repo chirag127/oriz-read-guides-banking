@@ -1,10 +1,9 @@
 ---
 type: Reference
-description: How the banking hub site is built - MDX pipeline, routes, build-time TL;DR, related posts, glossary, TOC, search, SEO, ads and hosting.
+title: "Architecture"
+description: "How the banking hub site is built - MDX pipeline, routes, build-time TL;DR, related posts, glossary, TOC, search, SEO, ads and hosting."
 tags: [architecture, nextjs, mdx, pagefind, workers]
-generated:
-  by: claude
-  at: 2026-12-11
+generated: { by: "omp/gemini-4-carbon", at: "2026-12-22T20:00:00Z" }
 ---
 
 # Architecture
