@@ -452,7 +452,7 @@ export function renderReadmes(root) {
     '',
     '## License',
     '',
-    'AGPL-3.0-or-later. See [LICENSE](LICENSE).',
+    'MIT. See [LICENSE](LICENSE).',
     '',
   );
   out.set(join(root, 'README.md'), hub.join('\n'));

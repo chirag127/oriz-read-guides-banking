@@ -108,7 +108,7 @@ const pageTitle = route.kind === 'post' ? `${title} | Oriz Banking` : `${title} 
       {pillar && (
         <p class="mt-6 text-sm" data-pagefind-ignore="">Part of the complete guide: <a class="font-medium underline underline-offset-4" href={withBase(postHref(pillar.frontmatter.slug))}>{pillar.frontmatter.title}</a></p>
       )}
-      <div class="prose prose-neutral oriz-reading mt-6 max-w-none dark:prose-invert prose-headings:tracking-tight prose-a:underline-offset-4" set:html={html} />
+      <div class="prose oriz-reading mt-6 max-w-none prose-headings:tracking-tight prose-a:underline-offset-4" set:html={html} />
     </div>
   )}
   {slice && (

@@ -77,6 +77,36 @@ describe('text helpers', () => {
     expect([slug('In short'), slug('In short')]).toEqual(['in-short', 'in-short-1']);
   });
 
+  it('keeps heading IDs unique when numbered headings collide with generated suffixes', () => {
+    const slug = createSlugger();
+    expect(['Fees', 'Fees', 'Fees 1', 'Fees'].map(slug)).toEqual([
+      'fees',
+      'fees-1',
+      'fees-1-1',
+      'fees-2',
+    ]);
+    const numberedFirst = createSlugger();
+    expect(['Fees 1', 'Fees', 'Fees', 'Fees'].map(numberedFirst)).toEqual([
+      'fees-1',
+      'fees',
+      'fees-2',
+      'fees-3',
+    ]);
+  });
+
+  it('uses distinct heading IDs for the rendered table of contents', async () => {
+    const file = await compilePostSource('## Fees\n\n## Fees\n\n## Fees 1\n\n## Fees\n', 'headings.mdx');
+    expect(file.data.orizToc?.map((heading) => heading.id)).toEqual([
+      'fees',
+      'fees-1',
+      'fees-1-1',
+      'fees-2',
+    ]);
+    for (const heading of file.data.orizToc ?? []) {
+      expect(String(file)).toContain(`id: "${heading.id}"`);
+    }
+  });
+
   it('splits glossary terms into match keys', () => {
     expect(glossaryKeys('AMB / QAB')).toEqual(['AMB', 'QAB']);
     expect(glossaryKeys('Utilisation (CUR)')).toEqual(['Utilisation', 'CUR']);

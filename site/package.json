@@ -3,7 +3,7 @@
   "version": "0.2.0",
   "private": true,
   "description": "Oriz banking, credit and insurance blog hub (oriz.in/blog/banking/): Astro 7 static site of MDX posts.",
-  "license": "AGPL-3.0-or-later",
+  "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=22.12.0"

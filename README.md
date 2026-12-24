@@ -23,4 +23,4 @@ Plain guides for people in India, with dated official sources. They are publishe
 
 ## License
 
-AGPL-3.0-or-later. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).

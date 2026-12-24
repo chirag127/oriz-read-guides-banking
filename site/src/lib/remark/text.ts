@@ -20,13 +20,20 @@ export function slugify(text: string): string {
   return slug === '' ? 'section' : slug;
 }
 
-/** Returns a slug function that adds -1, -2 ... to repeated headings in one document. */
+/** Returns a slug function that keeps heading IDs unique, including naturally numbered headings. */
 export function createSlugger(): (text: string) => string {
-  const seen = new Map<string, number>();
+  const seen = new Set<string>();
+  const next = new Map<string, number>();
   return (text) => {
     const base = slugify(text);
-    const count = seen.get(base) ?? 0;
-    seen.set(base, count + 1);
-    return count === 0 ? base : `${base}-${count}`;
+    let count = next.get(base) ?? 0;
+    let slug = count === 0 ? base : `${base}-${count}`;
+    while (seen.has(slug)) {
+      count += 1;
+      slug = `${base}-${count}`;
+    }
+    seen.add(slug);
+    next.set(base, count + 1);
+    return slug;
   };
 }

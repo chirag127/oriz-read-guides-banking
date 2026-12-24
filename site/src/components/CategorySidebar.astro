@@ -20,7 +20,7 @@ const groups = CATEGORIES.map((c) => ({
 ---
 <Button type="button" id="cat-drawer-open" variant="outline" className="mb-4 lg:hidden" aria-controls="cat-side" aria-expanded="false">Topics and contents</Button>
 <div id="cat-backdrop" class="fixed inset-0 z-40 hidden bg-black/50 lg:hidden" aria-hidden="true"></div>
-<aside id="cat-side" aria-label="Banking topics" class="fixed inset-y-0 left-0 z-50 w-72 -translate-x-full overflow-y-auto border-r bg-background p-4 transition-transform lg:static lg:z-auto lg:w-64 lg:shrink-0 lg:translate-x-0 lg:self-start lg:rounded-xl lg:border lg:bg-card">
+<aside id="cat-side" aria-label="Banking topics" class="fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] -translate-x-full overflow-y-auto overscroll-contain border-r bg-background p-4 transition-transform motion-reduce:transition-none lg:static lg:z-auto lg:w-64 lg:shrink-0 lg:translate-x-0 lg:self-start lg:pl-0">
   <div class="mb-3 flex items-center justify-between lg:hidden">
     <span class="font-semibold">Menu</span>
     <Button type="button" id="cat-drawer-close" variant="outline" size="sm">Close</Button>
@@ -29,7 +29,7 @@ const groups = CATEGORIES.map((c) => ({
     <nav aria-label="On this page" class="mb-5">
       <p class="mb-2 px-2 text-sm font-semibold text-muted-foreground">On this page</p>
       <ul class="grid gap-1">
-        {toc.filter((t) => t.depth === 2).map((t) => (<li><a href={`#${t.id}`} class="block rounded-md px-2 py-1.5 text-sm hover:bg-muted">{t.title}</a></li>))}
+        {toc.filter((t) => t.depth === 2).map((t) => (<li><a href={`#${t.id}`} class="block break-words rounded-none px-2 py-2 text-sm hover:bg-muted">{t.title}</a></li>))}
       </ul>
     </nav>
   )}
@@ -37,11 +37,11 @@ const groups = CATEGORIES.map((c) => ({
     <p class="mb-2 px-2 text-sm font-semibold text-muted-foreground"><a href={withBase('/')} class="hover:underline">All banking guides</a></p>
     {groups.map((g) => (
       <details class="group mb-1" open={g.slug === category}>
-        <summary class="cursor-pointer rounded-md px-2 py-1.5 text-sm font-medium hover:bg-muted">{g.title} <span class="text-xs font-normal text-muted-foreground">{g.count}</span></summary>
+        <summary class="cursor-pointer break-words rounded-none px-2 py-2 text-sm font-medium hover:bg-muted">{g.title} <span class="text-xs font-normal text-muted-foreground">{g.count}</span></summary>
         <ul class="mb-2 ml-2 grid gap-0.5 border-l pl-2">
-          <li><a href={withBase(categoryHref(g.slug))} aria-current={g.slug === category && !sub ? 'page' : undefined} class:list={['block rounded-md px-2 py-1 text-sm hover:bg-muted', g.slug === category && !sub && 'bg-primary text-primary-foreground hover:bg-primary']}>All of this topic</a></li>
+          <li><a href={withBase(categoryHref(g.slug))} aria-current={g.slug === category && !sub ? 'page' : undefined} class:list={['block break-words rounded-none px-2 py-2 text-sm hover:bg-muted', g.slug === category && !sub && 'bg-accent font-medium text-accent-foreground']}>All of this topic</a></li>
           {g.subs.map((s) => (
-            <li><a href={withBase(subcategoryHref(g.slug, s.slug))} aria-current={g.slug === category && s.slug === sub ? 'page' : undefined} class:list={['block rounded-md px-2 py-1 text-sm hover:bg-muted', g.slug === category && s.slug === sub && 'bg-primary text-primary-foreground hover:bg-primary']}>{s.title} <span class="text-xs opacity-70">{s.count}</span></a></li>
+            <li><a href={withBase(subcategoryHref(g.slug, s.slug))} aria-current={g.slug === category && s.slug === sub ? 'page' : undefined} class:list={['block break-words rounded-none px-2 py-2 text-sm hover:bg-muted', g.slug === category && s.slug === sub && 'bg-accent font-medium text-accent-foreground']}>{s.title} <span class="text-xs opacity-70">{s.count}</span></a></li>
           ))}
         </ul>
       </details>
@@ -51,11 +51,30 @@ const groups = CATEGORIES.map((c) => ({
 <script is:inline>
   (function () {
     var side = document.getElementById('cat-side'), bd = document.getElementById('cat-backdrop'), o = document.getElementById('cat-drawer-open'), c = document.getElementById('cat-drawer-close')
-    if (!side || !o) return
-    function set(v) { side.classList.toggle('-translate-x-full', !v); bd.classList.toggle('hidden', !v); o.setAttribute('aria-expanded', String(v)) }
+    if (!side || !bd || !o || !c) return
+    var desktop = window.matchMedia('(min-width: 64rem)')
+    function set(v, restoreFocus) {
+      side.classList.toggle('-translate-x-full', !v)
+      bd.classList.toggle('hidden', !v)
+      side.inert = !desktop.matches && !v
+      o.setAttribute('aria-expanded', String(v))
+      if (v) c.focus()
+      else if (restoreFocus) o.focus()
+    }
+    set(false)
+    desktop.addEventListener('change', function () { set(false) })
     o.addEventListener('click', function () { set(true) })
-    c.addEventListener('click', function () { set(false) })
-    bd.addEventListener('click', function () { set(false) })
+    c.addEventListener('click', function () { set(false, true) })
+    bd.addEventListener('click', function () { set(false, true) })
+    side.addEventListener('keydown', function (event) {
+      if (desktop.matches) return
+      if (event.key === 'Escape') { set(false, true); return }
+      if (event.key !== 'Tab') return
+      var links = Array.from(side.querySelectorAll('a[href], button, summary')).filter(function (el) { return el.getClientRects().length > 0 })
+      var first = links[0], last = links[links.length - 1]
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus() }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus() }
+    })
     side.querySelectorAll('nav[aria-label="On this page"] a').forEach(function (a) { a.addEventListener('click', function () { set(false) }) })
   })()
 </script>

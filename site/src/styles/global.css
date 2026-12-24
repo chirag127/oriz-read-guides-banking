@@ -1,7 +1,6 @@
 @import '@chirag127/oriz-design/globals.css';
+@import '@chirag127/oriz-shell/shell.css';
 @plugin "@tailwindcss/typography";
-@source '../../node_modules/@chirag127/oriz-shell/src';
-@source '../../node_modules/@chirag127/oriz-shell/dist';
 
 :root {
   --chart-1: oklch(0.55 0.15 250);
@@ -41,9 +40,23 @@ html {
   --tw-prose-td-borders: var(--border);
 }
 
-.prose.oriz-reading {
-  font-size: 1.125rem;
-  line-height: 1.75;
+.banking-content {
+  overflow-wrap: anywhere;
+}
+
+.banking-content :where(h1, h2, h3, h4) {
+  text-wrap: balance;
+}
+
+:where(.banking-content, #cat-side) :focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+@media (forced-colors: active) {
+  :where(.banking-content, #cat-side) :focus-visible {
+    outline-color: Highlight;
+  }
 }
 
 .prose :where(h2, h3, h4) {
@@ -59,16 +72,18 @@ html {
   max-width: 70ch;
 }
 
-[popover] {
+.banking-content [popover] {
   inset: auto;
   position: fixed;
-  bottom: 1rem;
-  left: 1rem;
-  right: 1rem;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  left: max(1rem, env(safe-area-inset-left));
+  right: max(1rem, env(safe-area-inset-right));
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
 }
 
 @media (min-width: 640px) {
-  [popover] {
+  .banking-content [popover] {
     left: auto;
   }
 }
