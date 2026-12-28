@@ -7,12 +7,12 @@ license: "MIT"
 
 # Oriz blog banking knowledge
 
-- [Decisions](decisions.md): taxonomy, layout, frontmatter, YMYL rules, migration choices and facts corrected from the old articles.
-- [Architecture](architecture.md): how the Next.js static site renders the MDX posts, routes, search, SEO, ads and hosting.
+* [Decisions](decisions.md) - Decisions behind the banking blog hub content (taxonomy, layout, frontmatter, YMYL rules, migration and corrected facts).
+* [Architecture](architecture.md) - How the banking hub site is built - MDX pipeline, routes, build-time TL;DR, related posts, glossary, TOC, search, SEO, ads and hosting.
 
 ## Location
 
-- `chirag127/oriz-blog-banking`, the submodule `hubs/oriz-blog-banking` of the blog umbrella `chirag127/oriz-guides`, which is the `guides/` submodule of the top umbrella `chirag127/oriz-root` (moved 2026-12-11).
+- This checkout is `subs/oriz-read-guides-banking` in the [guides umbrella](../../../okf/index.md), within the ORIZ site family. Older repository names in the concepts describe migration history.
 - Shared blog assets (`/blog/` index, `/blog/rss.xml`, redirects, cross-hub checks, taxonomy and blog rules) live in the umbrella.
 
 ## Layout
