@@ -1,6 +1,6 @@
 ---
 import '@/styles/global.css'
-import GuideLayout from '@chirag127/oriz-shell/GuideLayout.astro';
+import GuideLayout from '@chirag127/oriz-astro/GuideLayout.astro';
 import CategorySidebar from '@/components/CategorySidebar.astro'
 import { SITE, SOURCE_HREF, withBase } from '@/lib/site'
 import { CATEGORIES, categoryHref } from '@/lib/taxonomy'
@@ -55,7 +55,8 @@ const guide = {
   jsonLd={jsonLd}
   breadcrumbs={breadcrumbs}
   noindex={noindex}
-  name="Oriz Banking"
+  name="Oriz"
+  footer={{ name: "Oriz Banking", blurb: SITE.description, home: { label: 'Oriz home', href: 'https://oriz.in/' }, legal: [{ label: 'Privacy policy', href: '/legal/privacy/' }, { label: 'Terms of use', href: '/legal/terms/' }, { label: 'Cookies', href: '/legal/cookies/' }], license: 'MIT', sourceHref: 'https://github.com/chirag127', copyright: `© ${new Date().getFullYear()} Oriz by Chirag Singhal. Open source under ` }}
   homeHref={withBase('/')}
   section="Banking"
   nav={nav}
