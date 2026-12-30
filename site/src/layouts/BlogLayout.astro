@@ -38,6 +38,7 @@ const topic = (c: (typeof CATEGORIES)[number]) => ({ label: c.title, href: withB
 const more = [
   { label: 'All blogs', href: 'https://oriz.in/blog/' },
   { label: 'Privacy', href: 'https://oriz.in/legal/privacy/' },
+  { label: 'Third-party software notices', href: withBase('/THIRD_PARTY_NOTICES.txt') },
   { label: 'Source code (MIT)', href: SOURCE_HREF },
 ]
 const guide = {
@@ -58,6 +59,7 @@ const guide = {
   name="Oriz"
   footer={{ name: "Oriz Banking", blurb: SITE.description, home: { label: 'Oriz home', href: 'https://oriz.in/' }, legal: [{ label: 'Privacy policy', href: '/legal/privacy/' }, { label: 'Terms of use', href: '/legal/terms/' }, { label: 'Cookies', href: '/legal/cookies/' }], license: 'MIT', sourceHref: 'https://github.com/chirag127', copyright: `© ${new Date().getFullYear()} Oriz by Chirag Singhal. Open source under ` }}
   homeHref={withBase('/')}
+  search={{ bundlePath: withBase('/pagefind/') }}
   section="Banking"
   nav={nav}
   blurb={SITE.description}
@@ -66,7 +68,7 @@ const guide = {
   topicsTitle="More topics"
   topics={CATEGORIES.slice(4).map(topic)}
   more={more}
-  credit="General information, not financial, tax or legal advice."
+  credit="General information, not financial, tax or legal advice. Checklist progress is stored in this browser across visits. Uncheck items to reset them, or clear this site's browser data to remove it."
   {...guide}
 >
   <div class="flex w-full flex-col lg:flex-row lg:gap-8">
